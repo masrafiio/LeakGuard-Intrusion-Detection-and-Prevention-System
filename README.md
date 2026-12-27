@@ -94,3 +94,7 @@ made before the insider moved behind the router. For everything else see
 - **Keep the browsing capture private.** `pcaps/normal-real.pcap` is a real person's browsing. The website names in it also
   appear in `results/real/`, `results/v1/`, `results/v2/` and `results/ai/` (the `detector_events.csv` files and
   `flagged_names.txt`). Do not upload or hand in those files. This folder does not contain any of them.
+
+## Team
+
+Built by Md. Masrafi Islam Rafi, Md. Mahathir Alam with Mahinul Islam.
