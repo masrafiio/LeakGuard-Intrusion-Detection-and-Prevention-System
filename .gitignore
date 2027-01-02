@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Recordings: one of them is a real person's browsing
+*.pcap
+*.pcapng
+
+# Generated secrets and received files
+covert-lab/secret*.csv
+covert-lab/received/
+
+# Results: some files hold real website names, so only these summaries may be committed
+covert-lab/results/*
+!covert-lab/results/runs.csv
+!covert-lab/results/main_results.csv
+!covert-lab/results/false_alarms.csv
+!covert-lab/results/sensitivity.csv
+!covert-lab/results/router/
+covert-lab/results/router/*
+!covert-lab/results/router/router_runs.csv
+!covert-lab/results/router/router_table.csv
+!covert-lab/results/router/iodine_runs.csv
+!covert-lab/results/router/blind_spots.txt
+
+# SSH keys
+*.pem
+kali_lab*

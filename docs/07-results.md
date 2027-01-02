@@ -3,7 +3,7 @@
 Previous: [Running the experiments](06-running-experiments.md) | [Main page](../README.md) | Next: [Limitations](08-limitations.md)
 
 Part 1 was recorded on 22 December 2026 and Part 2 was measured on 25 and 26 December 2026. File names below are inside
-`D:\kalishare\covert-lab\results\`.
+`covert-lab/results/`, which the scripts create. The raw files are not in this repository.
 
 ## 1. Did the file arrive?
 

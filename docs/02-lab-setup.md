@@ -3,7 +3,7 @@
 Previous: [Overview](01-overview.md) | [Main page](../README.md) | Next: [The attack](03-attack.md)
 
 The lab was used in two layouts. Part 1 recorded the attacks with both Kali machines on one network. Part 2 put a router
-between them. The lab is in the Part 2 layout now.
+between them.
 
 ## Machines
 
@@ -69,8 +69,8 @@ sudo apt install -y suricata tcpdump python3-scapy python3-sklearn python3-matpl
 sudo suricata-update
 ```
 
-5. Share a Windows folder with both machines (VM settings, Options, Shared Folders). Here it is `D:\kalishare`, which
-   appears in Kali as `/mnt/hgfs/kalishare`. `~/share` is a link to it.
+5. Share a folder of the PC with both machines (VM settings, Options, Shared Folders) and put `covert-lab/` in it. A shared
+   folder named `kalishare` appears in Kali as `/mnt/hgfs/kalishare`. Make `~/share` a link to it.
 6. On each machine copy the scripts out of the shared folder, and run them from the copy:
 
 ```bash
@@ -187,18 +187,14 @@ ping -c 2 192.168.160.131      # the receiver, through the router
 ## Go back to the Part 1 layout
 
 1. In Kali: `nmcli con delete lab-router`, then shut it down.
-2. Copy `H:\Vmware\Kali.vmx.before-router` over `H:\Vmware\Kali.vmx`. This is the saved setup with 8 GB and NAT.
+2. In its VM settings, change the network card back to **NAT** and the memory back to 8 GB.
 3. Start Kali and check its address with `ip -br a`.
 
-## Where things are on this PC
+## Where things are
 
 | What | Where |
 |---|---|
-| Insider VM | `H:\Vmware\Kali.vmx` |
-| Receiver VM | `H:\Vms\kali-receiver.vmx` |
-| Router VM | `H:\Vms\openwrt-router\openwrt-router.vmx` |
-| Working copy of the scripts, recordings and results | `D:\kalishare\covert-lab\` |
-| Backup of the scripts, and this documentation | `H:\BRAC\COURSES\CSE\CSE496\Project\` |
+| Working copy of the scripts, recordings and results | `covert-lab/` in the shared folder |
 | Copy the experiments run from | `~/covert-lab` on each Kali machine |
 | LeakGuard on the router | `/root/leakguard/` |
 | Received files and their log | `~/covert-lab/received/` on the receiver |

@@ -149,7 +149,7 @@ the script.
 
 ## Result files
 
-These are in `D:\kalishare\covert-lab\results\`, and the Part 1 files are also on the insider.
+The scripts write these to `covert-lab/results/`. They are not in this repository.
 
 | File | Written by | One line is |
 |---|---|---|
@@ -201,7 +201,7 @@ v1 and v2 were separated. Use the ones in `v1/` and `v2/`.
 
 ## Recordings
 
-These are in `D:\kalishare\covert-lab\pcaps\` and on the insider, recorded on 22 December 2026.
+The scripts write these to `covert-lab/pcaps/`. Ours were recorded on 22 December 2026 and are not in this repository.
 
 | File | Packets | Length |
 |---|---|---|

@@ -15,7 +15,7 @@ The scripts can destroy or mix up the existing results:
 | `run_router_lab.py`, `run_router_extra.py` | **Add** lines to the CSV files in `results/router/` |
 | `analyze_all.sh` | **Overwrites** `results/`, and then copies `results/` and `pcaps/` over the ones in the shared folder |
 
-So first copy `D:\kalishare\covert-lab\results` and `D:\kalishare\covert-lab\pcaps` to a safe place.
+So first copy `results/` and `pcaps/` to a safe place.
 
 ## Which address to use
 
@@ -110,19 +110,19 @@ python3 make_secret.py --rows 15000 --out secret-1mb.csv
 
 ### The attack runs
 
-These run on the **Windows PC**, in `D:\kalishare\covert-lab`. For each run the script starts a fresh LeakGuard, runs the theft
+These run on the **Windows PC**, in `covert-lab/` in the shared folder. For each run the script starts a fresh LeakGuard, runs the theft
 on the insider, stops LeakGuard and saves the numbers. The addresses and user names are at the top of `run_router_lab.py`.
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab --repeat 5 dns:fast icmp:fast http:fast
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab --repeat 5 dns:fast icmp:fast http:fast
 ```
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab --repeat 3 --file secret-1mb.csv dns:fast icmp:fast http:fast
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab --repeat 3 --file secret-1mb.csv dns:fast icmp:fast http:fast
 ```
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab http:slow icmp:slow dns:slow dns:fast:10 dns:slow:10 dns:stealth
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab http:slow icmp:slow dns:slow dns:fast:10 dns:slow:10 dns:stealth
 ```
 
 These 30 runs together take about 20 minutes. A run is written as `channel:setting`, or `channel:setting:domains`.
@@ -130,29 +130,29 @@ These 30 runs together take about 20 minutes. A run is written as `channel:setti
 The other hiding places in a web request are written as `http:setting:carrier`:
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab --repeat 5 http:fast:address http:fast:header http:fast:form http:fast:upload
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab --repeat 5 http:fast:address http:fast:header http:fast:form http:fast:upload
 ```
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab --repeat 3 --file secret-1mb.csv http:fast:address http:fast:header http:fast:form http:fast:upload
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab --repeat 3 --file secret-1mb.csv http:fast:address http:fast:header http:fast:form http:fast:upload
 ```
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab http:slow:address http:slow:header http:slow:form
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab http:slow:address http:slow:header http:slow:form
 ```
 
 The other hiding places in a DNS question:
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab --repeat 5 dns:fast:bytes dns:fast:behind
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab --repeat 5 dns:fast:bytes dns:fast:behind
 ```
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab --repeat 3 --file secret-1mb.csv dns:fast:bytes dns:fast:behind
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab --repeat 3 --file secret-1mb.csv dns:fast:bytes dns:fast:behind
 ```
 
 ```powershell
-python run_router_lab.py --key C:/Users/Pugpugi/.ssh/kali_lab dns:slow:bytes dns:slow:behind
+python run_router_lab.py --key C:/Users/<you>/.ssh/kali_lab dns:slow:bytes dns:slow:behind
 ```
 
 The web and DNS runs with a hiding place need the `receiver.py` of 26 December or later. If the receiver was started before that, stop it with
@@ -164,15 +164,15 @@ a temporary rule on the router sent the insider's traffic there.
 A good result is **0 alerts**.
 
 ```powershell
-python run_router_extra.py --key C:/Users/Pugpugi/.ssh/kali_lab normal
+python run_router_extra.py --key C:/Users/<you>/.ssh/kali_lab normal
 ```
 
 ```powershell
-python run_router_extra.py --key C:/Users/Pugpugi/.ssh/kali_lab ping
+python run_router_extra.py --key C:/Users/<you>/.ssh/kali_lab ping
 ```
 
 ```powershell
-python run_router_extra.py --key C:/Users/Pugpugi/.ssh/kali_lab web
+python run_router_extra.py --key C:/Users/<you>/.ssh/kali_lab web
 ```
 
 The first takes about 2 minutes and opens 30 public websites, so the lab needs internet. The second takes 8 minutes. The third takes 1 to 2
@@ -181,7 +181,7 @@ minutes: it downloads 400 small software packages and opens websites that have n
 ### iodine
 
 ```powershell
-python run_router_extra.py --key C:/Users/Pugpugi/.ssh/kali_lab iodine
+python run_router_extra.py --key C:/Users/<you>/.ssh/kali_lab iodine
 ```
 
 This test uses `sudo` over SSH, where no password can be typed. It works only while both Kali machines allow `sudo` without a
