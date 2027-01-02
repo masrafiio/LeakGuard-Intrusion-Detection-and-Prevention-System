@@ -2,7 +2,6 @@
 
 **An intrusion detection and prevention system that catches files being smuggled out through DNS, ping and web traffic, and cuts the sender off at the router.**
 
-(https://github.com/masrafiio/LeakGuard-Intrusion-Detection-and-Prevention-System/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
 ![OpenWrt](https://img.shields.io/badge/OpenWrt-25.12-00B5E2?logo=openwrt&logoColor=white)
 ![nftables](https://img.shields.io/badge/firewall-nftables-4B5563)
